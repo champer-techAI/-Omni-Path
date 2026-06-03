@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="480" viewBox="0 0 1280 480" fill="none" role="img" aria-label="Omni-Path banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0a0a0f"/>
+      <stop offset="0.55" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#0a0a0f"/>
+    </linearGradient>
+    <linearGradient id="title" x1="320" y1="180" x2="980" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#10B981"/>
+      <stop offset="0.5" stop-color="#06B6D4"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#10B981" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1b2230" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="480" fill="url(#bg)"/>
+  <rect width="1280" height="480" fill="url(#grid)" opacity="0.5"/>
+  <rect width="1280" height="480" fill="url(#glow)"/>
+
+  <!-- top badge -->
+  <g transform="translate(360,118)">
+    <rect x="0" y="0" rx="16" ry="16" width="560" height="34" fill="#10B98114" stroke="#10B98155" stroke-width="1"/>
+    <circle cx="22" cy="17" r="5" fill="#10B981"/>
+    <text x="42" y="23" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="14" letter-spacing="2" fill="#9fb3c8">LOCAL CLI · ZERO SLOP · FULL VERIFICATION</text>
+  </g>
+
+  <!-- title -->
+  <text x="640" y="270" text-anchor="middle" font-family="'Outfit', 'Segoe UI', sans-serif" font-size="118" font-weight="800" letter-spacing="2" fill="url(#title)">OMNI-PATH</text>
+
+  <!-- tagline -->
+  <text x="640" y="330" text-anchor="middle" font-family="'Outfit', 'Segoe UI', sans-serif" font-size="26" font-weight="500" fill="#c9d6e3">Verified AI Agent Filesystem Execution</text>
+
+  <!-- terminal chip -->
+  <g transform="translate(440,372)">
+    <rect x="0" y="0" rx="10" ry="10" width="400" height="56" fill="#11161f" stroke="#222c3a" stroke-width="1"/>
+    <circle cx="22" cy="20" r="5" fill="#ff5f56"/>
+    <circle cx="40" cy="20" r="5" fill="#ffbd2e"/>
+    <circle cx="58" cy="20" r="5" fill="#27c93f"/>
+    <text x="22" y="46" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" fill="#10B981">$ <tspan fill="#c9d6e3">omni-path run "ship it"</tspan><tspan fill="#10B981" font-weight="600"> ✓ verified</tspan></text>
+  </g>
+</svg>

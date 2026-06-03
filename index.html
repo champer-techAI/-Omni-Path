@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omni-Path â€” Verified AI Agent Filesystem Execution</title>
+  <meta name="description" content="The local CLI that forces AI agents, MCP clients, and external-agent file actions through verified filesystem execution. Zero slop. Full verification." />
+  <meta name="keywords" content="omni-path, AI coding, Claude, Anthropic, external agents, SWD receipts, CLI, Strict Write Discipline, AI agent, code verification" />
+  <meta property="og:title" content="Omni-Path" />
+  <meta property="og:description" content="The local CLI that forces AI agents to prove their file edits against your actual filesystem." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <div class="announcement-inner">
+      <p class="announcement-text">
+        Omni-Path beta is live for $Omni-Path holders &mdash; <a href="#" class="announcement-link try-link">Try it out</a>
+      </p>
+    </div>
+  </div>
+
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner container">
+      <a class="nav-logo" href="#" data-page="home">Omni-Path<span>-router</span></a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features" class="nav-link" data-scroll="features">Features</a></li>
+        <li><a href="#install" class="nav-link" data-scroll="install">Install</a></li>
+        <li><a href="#" class="nav-link" data-page="docs">Docs</a></li>
+        <li><a href="#" class="nav-link" data-page="insights">Insights</a></li>
+        <li><a href="#" class="nav-link nav-link-accent" data-page="protocol">SWD</a></li>
+        <li class="nav-socials">
+          <a href="https://x.com/mythosrouter" target="_blank" rel="noopener noreferrer" title="X / Twitter" aria-label="X Twitter">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- Page: Home -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-particles" id="heroParticles"></div>
+      <div class="hero-glow"></div>
+
+      <!-- Big Brand Letter-Drop Display -->
+      <div class="brand-drop-wrap" aria-hidden="true">
+        <div class="brand-drop" id="brandDrop">
+          <span class="bd-letter" style="--i:0">O</span><span class="bd-letter" style="--i:1">M</span><span class="bd-letter" style="--i:2">N</span><span class="bd-letter" style="--i:3">I</span><span class="bd-sep">-</span><span class="bd-letter" style="--i:4">P</span><span class="bd-letter" style="--i:5">A</span><span class="bd-letter" style="--i:6">T</span><span class="bd-letter" style="--i:7">H</span>
+        </div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            Local CLI Â· Zero Slop Â· Full Verification
+          </div>
+          <h1 class="hero-title">
+            The local CLI that forces AI agents to
+            <span class="hero-gradient">prove their file edits</span>
+            against your actual filesystem.
+          </h1>
+          <p class="hero-subtitle">Zero slop. Full verification.</p>
+          <div class="hero-cta-group">
+            <!-- CA Box -->
+            <div class="ca-block">
+              <div class="ca-ticker">$Omni-Path</div>
+              <div class="ca-row">
+                <span class="ca-row-label">CA:</span>
+                <div class="ca-box" id="caBox">
+                  <button class="copy-btn ca-copy-btn" id="copyCA" title="Copy CA" aria-label="Copy contract address">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <button class="btn-primary" data-page="docs">Read Docs</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Terminal Simulator -->
+        <div class="terminal-wrapper">
+          <div class="terminal-window">
+            <div class="terminal-topbar">
+              <div class="terminal-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="terminal-title">omni-path &mdash; zsh</span>
+              <div class="terminal-actions">
+                <button class="term-cmd-btn active" id="btnInit" data-cmd="init">init</button>
+                <button class="term-cmd-btn" id="btnRun" data-cmd="run">run</button>
+                <button class="term-cmd-btn" id="btnLearn" data-cmd="learn">learn</button>
+                <button class="term-cmd-btn" id="btnMcp" data-cmd="mcp">mcp</button>
+              </div>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+              <!-- Lines injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paths Section -->
+    <section class="paths-section container" id="paths">
+      <div class="section-header fade-in">
+        <span class="section-label">Start with the path you actually need</span>
+        <p class="section-sub">Omni-Path can run the agent, load repo rules, or act as the verified file-edit boundary for another agent.</p>
+      </div>
+      <div class="paths-grid">
+        <div class="path-card fade-in" data-delay="0">
+          <div class="path-card-top">
+            <div class="path-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <span class="path-tag">Agent Mode</span>
+          </div>
+          <h3 class="path-title">Use Omni-Path as the agent</h3>
+          <p class="path-desc">Run one task or open chat. For developers who want Omni-Path to call a configured provider and verify any file edits it makes.</p>
+          <div class="path-cmds">
+            <div class="cmd-line"><span class="prompt-s">$</span> omni-path init</div>
+            <div class="cmd-line"><span class="prompt-s">$</span> omni-path run "explain this repo"</div>
+          </div>
+          <a href="#" class="path-link" data-page="docs" data-topic="flows">View docs â†’</a>
+        </div>
+        <div class="path-card fade-in" data-delay="1">
+          <div class="path-card-top">
+            <div class="path-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            </div>
+            <span class="path-tag">Skills Mode</span>
+          </div>
+          <h3 class="path-title">Teach Omni-Path your repo</h3>
+          <p class="path-desc">Generate and load skills. For teams that want repo rules, review expectations, and risk surfaces available every session.</p>
+          <div class="path-cmds">
+            <div class="cmd-line"><span class="prompt-s">$</span> omni-path learn</div>
+            <div class="cmd-line"><span class="prompt-s">$</span> omni-path run --file TASK.md -s repo</div>
+          </div>
+          <a href="#" class="path-link" data-page="docs" data-topic="skills">View docs â†’</a>
+        </div>
+        <div class="path-card fade-in" data-delay="2">
+          <div class="path-card-top">
+            <div class="path-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+            </div>
+            <span class="path-tag">MCP Mode</span>
+          </div>
+          <h3 class="path-title">Connect another agent</h3>
+          <p class="path-desc">Use Omni-Path over MCP. For MCP clients or external agents that need local dry-runs, verified applies, rollback, receipts, and skill inspection.</p>
+          <div class="path-cmds">
+            <div class="cmd-line"><span class="prompt-s">$</span> omni-path mcp</div>
+            <div class="cmd-line"><span class="prompt-s">$</span> swd_dry_run / swd_apply</div>
+          </div>
+          <a href="#" class="path-link" data-page="docs" data-topic="external">View docs â†’</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section" id="how">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">How it works</span>
+          <h2 class="section-title">Omni-Path does not ask you to trust a model's story.</h2>
+          <p class="section-sub">It treats each file edit as a claim, compares it with the real filesystem, and records what actually happened.</p>
+        </div>
+        <div class="how-flow fade-in">
+          <div class="flow-step">
+            <div class="flow-num">01</div>
+            <div class="flow-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            <h4>Model proposes actions</h4>
+            <p>Use omni-path chat/run, or bring your own external agent through omni-path mcp or omni-path swd apply.</p>
+          </div>
+          <div class="flow-arrow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">02</div>
+            <div class="flow-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>Omni-Path validates the boundary</h4>
+            <p>Input is parsed, paths are constrained to the project, sensitive files are blocked, and high-impact actions require explicit opt-in.</p>
+          </div>
+          <div class="flow-arrow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">03</div>
+            <div class="flow-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            </div>
+            <h4>SWD applies and verifies</h4>
+            <p>The engine snapshots disk state, applies approved changes, verifies the actual filesystem, and rolls back failed writes.</p>
+          </div>
+          <div class="flow-arrow">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">04</div>
+            <div class="flow-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h4>Receipts keep the record</h4>
+            <p>Successful non-dry-run writes produce local receipts with file hashes, provider, MCP, or external-agent metadata, git context, and drift checks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="features-section container" id="features">
+      <div class="section-header fade-in">
+        <span class="section-label">Features</span>
+        <h2 class="section-title">Not another chat wrapper.</h2>
+        <p class="section-sub">Omni-Path is a local execution boundary for model output, repo rules, receipts, MCP clients, and external-agent file actions.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <div class="feature-icon-wrap" style="--icon-color: #10B981;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Strict Write Discipline</h3>
+          <p>Every claimed file edit is checked against the real filesystem with before and after snapshots, hashes, and verification status.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon-wrap" style="--icon-color: #8B5CF6;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+          </div>
+          <h3>MCP Adapter for SWD</h3>
+          <p>MCP clients can use <code>omni-path mcp</code> as a local tool server for dry-runs, verified applies, receipts, and skill inspection.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon-wrap" style="--icon-color: #F59E0B;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>One-Shot Run Mode</h3>
+          <p>Use <code>omni-path run</code> for scriptable one-off tasks from inline prompts, files, or stdin while keeping the same SWD, memory, budget, skills, and receipt path.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon-wrap" style="--icon-color: #06B6D4;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3>Repo Skills</h3>
+          <p>Keep project rules in <code>.Omni-Path/skills/&lt;name&gt;/SKILL.md</code> or personal reusable rules in <code>~/.omni-path/skills</code>. Active skills are recorded in receipts.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon-wrap" style="--icon-color: #EC4899;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+          </div>
+          <h3>Repo Learning</h3>
+          <p><code>omni-path learn</code> creates a reviewable repo-local SKILL.md from local project signals without running npm scripts, tests, builds, or model calls.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon-wrap" style="--icon-color: #F97316;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Receipts &amp; Drift Checks</h3>
+          <p>Verified runs write local receipts with file hashes, provider or external-agent metadata, git context, rollback status, and later drift verification.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Section -->
+    <section class="install-section" id="install">
+      <div class="container">
+        <div class="section-header fade-in">
+          <span class="section-label">Copy the command you need</span>
+          <h2 class="section-title">Install Omni-Path locally.</h2>
+          <p class="section-sub">Then run the command for your flow. Chat and run need a provider key; MCP and external-agent SWD can verify submitted file actions without a Omni-Path model call.</p>
+        </div>
+        <div class="install-grid fade-in">
+          <div class="install-cmd-block" id="installCmds">
+            <div class="install-tab-row">
+              <button class="install-tab active" data-install="install">Install</button>
+              <button class="install-tab" data-install="chat">Chat</button>
+              <button class="install-tab" data-install="run">Run</button>
+              <button class="install-tab" data-install="mcp">MCP</button>
+              <button class="install-tab" data-install="check">Check</button>
+            </div>
+            <div class="install-cmd-display">
+              <div class="cmd-display-line" id="installCmdText">
+                <span class="prompt">$</span>
+                <span class="install-cmd-value">npm install -g omni-path</span>
+              </div>
+              <button class="copy-btn" id="copyInstallCmd" title="Copy" aria-label="Copy install command">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+  </div><!-- end page-home -->
+
+  <!-- Page: Docs -->
+  <div id="page-docs" class="page">
+    <section class="inner-page-hero">
+      <div class="inner-hero-glow"></div>
+      <div class="container">
+        <div class="inner-breadcrumb">
+          <a href="#" data-page="home">Home</a>
+          <span>/</span>
+          <span>Docs</span>
+        </div>
+        <h1 class="inner-page-title glitch-title" data-text="Omni-Path Documentation">Omni-Path <span class="accent">Documentation</span></h1>
+        <p class="inner-page-sub">A practical reference for installing Omni-Path, choosing the right entry point, loading repo skills, routing external agents through SWD, and checking local receipts.</p>
+      </div>
+    </section>
+    <section class="docs-section container">
+      <div class="docs-layout">
+        <aside class="docs-sidebar">
+          <nav class="docs-nav">
+            <div class="docs-nav-group">
+              <span class="docs-nav-label">Getting Started</span>
+              <button class="docs-nav-item active" data-doc="start">Quick Start</button>
+              <button class="docs-nav-item" data-doc="flows">Agent Flows</button>
+              <button class="docs-nav-item" data-doc="install">Installation</button>
+            </div>
+            <div class="docs-nav-group">
+              <span class="docs-nav-label">Core Concepts</span>
+              <button class="docs-nav-item" data-doc="skills">Repo Skills</button>
+              <button class="docs-nav-item" data-doc="swd">Strict Write Discipline</button>
+              <button class="docs-nav-item" data-doc="receipts">Receipts</button>
+            </div>
+            <div class="docs-nav-group">
+              <span class="docs-nav-label">Integration</span>
+              <button class="docs-nav-item" data-doc="external">External Agents</button>
+              <button class="docs-nav-item" data-doc="mcp">MCP Setup</button>
+              <button class="docs-nav-item" data-doc="providers">Providers</button>
+            </div>
+          </nav>
+        </aside>
+        <main class="docs-content" id="docsContent">
+          <!-- Injected by JS -->
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <!-- Page: Insights -->
+  <div id="page-insights" class="page">
+    <section class="inner-page-hero">
+      <div class="inner-hero-glow"></div>
+      <div class="container">
+        <div class="inner-breadcrumb">
+          <a href="#" data-page="home">Home</a>
+          <span>/</span>
+          <span>Insights</span>
+        </div>
+        <span class="section-label">Insights</span>
+        <h1 class="inner-page-title glitch-title" data-text="Engineering the Bulletproof AI agent.">Engineering the <span class="accent">Bulletproof</span> AI agent.</h1>
+        <p class="inner-page-sub">Deep-dives into verification protocols, provider orchestration, and the architecture behind zero slop autonomous coding.</p>
+      </div>
+    </section>
+    <section class="insights-section container">
+      <div class="insights-grid" id="insightsGrid">
+        <!-- Injected by JS -->
+      </div>
+      <div class="insights-cta-section">
+        <div class="insights-cta-card">
+          <div class="insights-cta-text">
+            <h3>Ready to stop AI from lying about your code?</h3>
+            <p>Verified file operations Â· Multi-provider fallback Â· Budget tracking Â· Self-healing memory</p>
+          </div>
+          <div class="insights-cta-actions">
+            <a href="https://www.npmjs.com/package/omni-path" target="_blank" rel="noopener noreferrer" class="btn-primary">Install CLI</a>
+            <button class="btn-secondary" data-page="protocol">Read Protocol</button>
+            <a href="https://github.com/thewaltero/omni-path" target="_blank" rel="noopener noreferrer" class="btn-secondary">â­ GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Article Modal -->
+    <div class="article-modal" id="articleModal">
+      <div class="article-modal-backdrop" id="articleModalBackdrop"></div>
+      <div class="article-modal-inner">
+        <button class="article-close-btn" id="articleCloseBtn" aria-label="Close article">âœ•</button>
+        <div class="article-modal-content" id="articleModalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page: Protocol / SWD -->
+  <div id="page-protocol" class="page">
+    <section class="inner-page-hero">
+      <div class="inner-hero-glow protocol-glow"></div>
+      <div class="container">
+        <div class="inner-breadcrumb">
+          <a href="#" data-page="home">Home</a>
+          <span>/</span>
+          <span class="accent">SWD</span>
+        </div>
+        <h1 class="inner-page-title glitch-title" data-text="The Omni-Path Engine">The <span class="accent">Omni-Path Engine</span></h1>
+        <p class="inner-page-sub">A local-first, provider-agnostic CLI runtime. Omni-Path goes beyond simple LLM wrappers by enforcing strict file verification, multi-provider routing, skills, receipts, and MCP/external-agent SWD boundaries.</p>
+      </div>
+    </section>
+    <section class="protocol-section container">
+      <div class="protocol-grid">
+
+        <div class="protocol-block fade-in">
+          <div class="protocol-num">1</div>
+          <div class="protocol-content">
+            <h2>Strict Write Discipline (SWD)</h2>
+            <div class="protocol-sub-items">
+              <div class="protocol-sub-item">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                  Intent Capture
+                </h4>
+                <p>Captured AI output is treated as a Proposed Intent, not a direct command. Each node must contain explicit metadata: Target Path, Operation, and File Content.</p>
+              </div>
+              <div class="protocol-sub-item">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                  Snapshot Sync
+                </h4>
+                <p>The system performs an instantaneous sync with the Host Filesystem. Actual state overrides internal AI assumptions, creating a verified ground truth baseline.</p>
+              </div>
+              <div class="protocol-sub-item">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+                  Correction Turn
+                </h4>
+                <p>If an intent references invalid system state, execution is blocked. Real-time filesystem state is re-injected into the AI context, triggering a self-correction loop.</p>
+              </div>
+              <div class="protocol-sub-item">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                  Atomic Verification
+                </h4>
+                <p>Intents are promoted to COMMIT only when verification yields zero divergence. Ensures atomic, validated writes under controlled conditions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="protocol-block fade-in">
+          <div class="protocol-num">2</div>
+          <div class="protocol-content">
+            <h2>Multi-Provider Orchestration</h2>
+            <div class="protocol-sub-items">
+              <div class="protocol-sub-item">
+                <h4>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  Fallback-Aware Routing
+                </h4>
+                <p>Omni-Path uses provider health, latency, cost, retry behavior, and fallback settings to choose between configured providers. If the active provider fails, the orchestrator can move to another configured provider.</p>
+                <div class="protocol-tags">
+                  <span class="ptag">Adaptive Performance Scoring</span>
+                  <span class="ptag">Exponential Backoff &amp; Circuit Breakers</span>
+                  <span class="ptag">15s Stream Watchdog Timeout</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="protocol-block fade-in">
+          <div class="protocol-num">3</div>
+          <div class="protocol-content">
+            <h2>Auto-Healing TDD Loop</h2>
+            <div class="protocol-sub-items">
+              <div class="protocol-sub-item">
+                <h4>Closed-Loop Execution</h4>
+                <p>When the <code>--test-cmd</code> flag is passed, Omni-Path automatically runs your test suite after applying SWD verified file changes.</p>
+              </div>
+              <div class="protocol-sub-item">
+                <h4>Error-Driven Fixes</h4>
+                <p>If tests fail, the stdout/stderr is captured, truncated safely, and fed back into the agent context for an automatic correction turn.</p>
+              </div>
+              <div class="protocol-sub-item">
+                <h4>Anti-Thrashing Guards</h4>
+                <p>Safety mechanisms detect identical test outputs across retries or regression in failure counts to prevent runaway token consumption.</p>
+              </div>
+              <div class="protocol-sub-item">
+                <h4>Budget Enforced</h4>
+                <p>Every test healing loop respects the global <code>SessionBudget</code>, gracefully saving state if token or turn limits are approached.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="protocol-block fade-in">
+          <div class="protocol-num">4</div>
+          <div class="protocol-content">
+            <h2>YAML Skills Protocol</h2>
+            <p>Inject targeted operational context dynamically using local <code>SKILL.md</code> files. Skills shape repo behavior, review expectations, provider preferences, and budget settings for the active session.</p>
+          </div>
+        </div>
+
+        <div class="protocol-block fade-in">
+          <div class="protocol-num">5</div>
+          <div class="protocol-content">
+            <h2>MCP and External-Agent SWD Boundary</h2>
+            <div class="protocol-sub-items">
+              <div class="protocol-sub-item">
+                <h4>Local MCP Tool Server</h4>
+                <p>MCP clients can run <code>omni-path mcp</code> and call SWD dry-run/apply, receipts, and skill inspection tools over local stdio.</p>
+              </div>
+              <div class="protocol-sub-item">
+                <h4>Automation Output</h4>
+                <p><code>--json</code> returns machine-readable status, approved and rejected action counts, verification results, and receipt metadata for scripts and CI-style tooling.</p>
+              </div>
+              <div class="protocol-sub-item">
+                <h4>Security Defaults</h4>
+                <p>Sensitive paths are blocked by default. Deletes and command-surface files require explicit opt-in.</p>
+              </div>
+              <div class="protocol-sub-item">
+                <h4>Receipts</h4>
+                <p>Successful non-dry-run applies write local SWD receipts with external agent metadata, file hashes, rollback status, and drift verification data.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="protocol-cta fade-in">
+        <h3>Upgrade Your Workflow</h3>
+        <p>Deploy the Omni-Path in your development environment to transform generative AI into a reliable, verifiable, and cost-efficient engineering partner.</p>
+        <div class="protocol-cta-btns">
+          <button class="btn-primary" data-page="docs">Start guide â†’</button>
+          <a href="https://github.com/thewaltero/omni-path" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo">omni-path</span>
+        <p>Built for structured AI agent workflows with verifiable execution.</p>
+        <span class="footer-license">MIT License</span>
+      </div>
+      <div class="footer-links-group">
+        <div>
+          <span class="footer-group-label">Product</span>
+          <a href="#" data-page="home" data-scroll="features">Features</a>
+          <a href="#" data-page="home" data-scroll="install">Install</a>
+          <a href="#" data-page="docs">Docs</a>
+          <a href="#" data-page="protocol">Protocol</a>
+        </div>
+        <div>
+          <span class="footer-group-label">Community</span>
+          <a href="https://github.com/thewaltero/omni-path" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://x.com/mythosrouter" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+          <a href="https://www.npmjs.com/package/omni-path" target="_blank" rel="noopener noreferrer">NPM</a>
+        </div>
+
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <span>Â© 2026 omni-path Â· MIT License</span>
+      <span>Built with zero slop.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
